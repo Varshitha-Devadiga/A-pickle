@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Subtle traditional kolam-inspired dot pattern */
+.kolam-bg {
+  background-color: #fff8ec;
+  background-image: radial-gradient(rgba(212, 136, 6, 0.14) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+}
+
+/* Banana-leaf diagonal texture accent */
+.leaf-stripe {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(45, 106, 62, 0.06),
+    rgba(45, 106, 62, 0.06) 10px,
+    transparent 10px,
+    transparent 24px
+  );
+}

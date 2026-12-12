@@ -4,7 +4,7 @@ A warm, scroll-storytelling single-page storefront for **Ambate Uppinakayi (ಅ�
 
 ## Live Demo
 
-- **Live Link:** `https://<your-github-username>.github.io/ambate-uppinakai/` *(Update with your actual GitHub Pages URL after deploying)*
+- **Live Link:** `https://<your-github-username>.github.io/A-pickle/` *(Update with your actual GitHub Pages URL after deploying)*
 
 ## Tech Stack
 
@@ -85,6 +85,6 @@ npm run preview
 
 ## Deploy to GitHub Pages
 
-1. Keep `base: '/ambate-uppinakai/'` in `vite.config.js` (or update it to match your GitHub repository name).
+1. Keep `base: '/A-pickle/'` in `vite.config.js` (or update it to match your GitHub repository name).
 2. In your GitHub repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 3. Push to `main` — `.github/workflows/deploy.yml` builds `dist/` and deploys automatically.

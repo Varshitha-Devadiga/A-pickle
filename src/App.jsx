@@ -1,49 +1,70 @@
-import React from 'react';
-import Hero from './components/Hero';
-import ScrollStory from './components/ScrollStory';
-import Story from './components/Story';
-import Video from './components/Video';
-import Ingredients from './components/Ingredients';
-import Order from './components/Order';
-import FAQ from './components/FAQ';
+import React, { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import SceneCanvas from './components/three/SceneCanvas';
+import HeroScene from './components/HeroScene';
+import FruitScene from './components/FruitScene';
+import SpicesScene from './components/SpicesScene';
+import OrderScene from './components/OrderScene';
+import CartDrawer from './components/CartDrawer';
+import StorySection from './components/StorySection';
+import VideoSection from './components/VideoSection';
+import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
-import { PICKLE_DATA } from './data/pickleData';
+import { useCart } from './hooks/useCart';
+import { subscribeScene } from './stores/scrollStore';
+
+const SCENE_BG = {
+  home: '#FFF7E8', // Warm cream
+  fruit: '#EEF4CE', // Light green-yellow
+  spices: '#FCE39C', // Warm turmeric
+  order: '#4D110C', // Deep chilli red
+  story: '#0D0907', // Obsidian for Story/Video/FAQ
+};
 
 export default function App() {
-  return (
-    <div className="min-h-screen flex flex-col bg-cream text-tamarind">
-      {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-50 border-b border-turmeric/25 bg-cream/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <a href="#hero" className="flex items-center gap-2.5 min-w-0">
-            <span className="font-display text-lg sm:text-xl font-extrabold text-chilli-deep truncate">
-              {PICKLE_DATA.mainTitle}
-            </span>
-            <span className="hidden sm:inline-block rounded-full bg-turmeric/20 border border-turmeric/40 px-2.5 py-0.5 text-xs font-bold text-tamarind">
-              {PICKLE_DATA.subTitle}
-            </span>
-          </a>
+  const cart = useCart();
+  const [cartOpen, setCartOpen] = useState(false);
+  const [activeScene, setActiveScene] = useState('home');
 
-          <a
-            href="#order"
-            className="shrink-0 rounded-full bg-chilli px-5 py-2 text-xs sm:text-sm font-bold text-cream shadow-sm transition hover:bg-chilli-deep"
-          >
-            Order Now
-          </a>
-        </div>
-      </header>
+  useEffect(() => subscribeScene((sceneName) => setActiveScene(sceneName)), []);
+
+  return (
+    <div className="min-h-screen flex flex-col text-cream overflow-x-hidden">
+      {/* Fixed Scene Background Layer (z-0, behind Grandma photo & 3D Canvas) */}
+      <div
+        aria-hidden="true"
+        style={{ backgroundColor: SCENE_BG[activeScene] || SCENE_BG.home }}
+        className="fixed inset-0 z-0 transition-colors duration-700 ease-out pointer-events-none"
+      />
+
+      {/* Fixed Transparent 3D Canvas (z-10) */}
+      <SceneCanvas />
+
+      <Navbar cartCount={cart.totalCount} onOpenCart={() => setCartOpen(true)} />
 
       <main className="flex-1">
-        <Hero />
-        <ScrollStory />
-        <Story />
-        <Video />
-        <Ingredients />
-        <Order />
-        <FAQ />
+        <HeroScene />
+        <FruitScene />
+        <SpicesScene />
+        <OrderScene
+          cart={cart}
+          onAddToCart={cart.addItem}
+          onOpenCart={() => setCartOpen(true)}
+        />
+
+        {/* Normal HTML Sections (z-20 with opaque dark-warm backgrounds covering fixed canvas) */}
+        <div className="relative z-20">
+          <StorySection />
+          <VideoSection />
+          <FaqSection />
+        </div>
       </main>
 
-      <Footer />
+      <div className="relative z-20">
+        <Footer />
+      </div>
+
+      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} cart={cart} />
     </div>
   );
 }

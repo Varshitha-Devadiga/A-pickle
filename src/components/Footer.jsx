@@ -2,25 +2,23 @@ import React from 'react';
 import { PICKLE_DATA } from '../data/pickleData';
 
 export default function Footer() {
-  const whatsappUrl = `https://wa.me/${PICKLE_DATA.whatsappNumber}`;
-
   return (
-    <footer className="bg-tamarind text-cream py-10 px-4 text-center">
+    <footer className="border-t border-cream/10 bg-obsidian py-10 px-4 text-center">
       <div className="mx-auto max-w-5xl space-y-2.5">
-        <p className="font-display text-xl font-bold text-turmeric">
+        <p className="font-serif text-xl font-bold text-turmeric">
           {PICKLE_DATA.mainTitle} · {PICKLE_DATA.subTitle}
         </p>
-        <p className="text-sm text-cream/90">
-          Made with love by <span className="font-bold text-cream">{PICKLE_DATA.madeBy}</span>
+        <p className="text-sm text-cream-muted">
+          Made with love by <span className="font-semibold text-cream">{PICKLE_DATA.madeBy}</span>
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs sm:text-sm text-cream/80">
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-cream-muted">
           <a
-            href={whatsappUrl}
+            href={`https://wa.me/${PICKLE_DATA.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-turmeric underline underline-offset-4 hover:text-cream"
+            className="text-turmeric underline underline-offset-4 hover:text-cream"
           >
-            WhatsApp Us
+            WhatsApp Order Support
           </a>
           <span aria-hidden="true">•</span>
           <span>FSSAI Lic. No: {PICKLE_DATA.fssaiNumber}</span>

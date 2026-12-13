@@ -1,90 +1,63 @@
 # Ambate Uppinakayi (ಅಂಬಟೆ ಉಪ್ಪಿನಕಾಯಿ) — Sharadamma Special
 
-A warm, scroll-storytelling single-page storefront for **Ambate Uppinakayi (ಅಂಬಟೆ ಉಪ್ಪಿನಕಾಯಿ)** — Sharadamma Special Hog Plum Pickle in Traditional Mangalore Style. Authentic traditional taste, made with love.
+A real-time 3D product storytelling and e-commerce storefront for **Ambate Uppinakayi (ಅಂಬಟೆ ಉಪ್ಪಿನಕಾಯಿ)** — Traditional Mangalore-Style Hog Plum Pickle crafted by Sharadamma Ajji. Built with React, Three.js (`@react-three/fiber`, `@react-three/drei`), GSAP ScrollTrigger, and Tailwind CSS, with automated CI/CD deployment to GitHub Pages.
 
 ## Live Demo
 
-- **Live Link:** `https://<your-github-username>.github.io/A-pickle/` *(Update with your actual GitHub Pages URL after deploying)*
+- **Live Link:** `https://<your-github-username>.github.io/A-pickle/` *(Replace `<your-github-username>` with your GitHub username)*
 
 ## Tech Stack
 
-- **Vite** + **React 18**
-- **Tailwind CSS** (custom South Indian palette: turmeric yellow, chilli red, banana-leaf green, cream)
-- **GSAP + ScrollTrigger** (pinned, scrubbed 7-stage scroll storytelling with `prefers-reduced-motion` support)
-- **GitHub Actions** (automated build & deploy to GitHub Pages on push to `main`)
+- **React 18** + **Vite 6**
+- **Three.js + React Three Fiber (`@react-three/fiber`, `@react-three/drei`)** — Fixed transparent 3D `<Canvas>` (`dpr` capped at `1.5`, ACES Filmic tone mapping, `<Environment preset="sunset" />`, baked `<ContactShadows>`, `MeshPhysicalMaterial` for glossy hog plums, metallic steel bowl, and refractive glass jar, plus instanced spice & juice particles)
+- **GSAP + ScrollTrigger** — Pinned scroll-snap storytelling driving a zero-overhead `scrollStore` read every frame inside `useFrame`
+- **Tailwind CSS 3** (`Playfair Display`, `Plus Jakarta Sans`, `Noto Sans Kannada`)
+- **GitHub Actions** — Automated build & deploy to GitHub Pages on push to `main` (`.github/workflows/deploy.yml`)
 
-## Page Flow
+## Features
 
-1. **Sticky Top Bar & Hero:** Sticky `"Order Now"` button, Sharadamma Ajji holding fresh green hog plums in her open palm, **Ambate Uppinakayi** + **ಅಂಬಟೆ ಉಪ್ಪಿನಕಾಯಿ**, **Sharadamma Special** badge, and `"Scroll to see how it's made"` hint.
-2. **Scroll Story (`ScrollStory`):** Pinned GSAP ScrollTrigger sequence:
-   - Hog plums rest in Ajji's hand and drop onto `plate.png` with a gentle bounce as Ajji fades out.
-   - Knife slices across and fruits cross-fade to `hogplum-pieces.png`.
-   - `masala.png` drops from above and cross-fades to `pickle-mix.png` with a stirring wobble.
-   - Mix slides into `jar.png`, cross-fades to `jar-full.png`, closes the lid, and reveals the glowing **Sharadamma Special** badge alongside Steps 1–5.
-3. **Grandma's Story & Recipe Video:** Warm story about Sharadamma Ajji and responsive YouTube video embed (`PjXRgHipIYs`) captioned `"Watch Ajji make it"`.
-4. **Ingredients:** Icon cards for hog plum, chilli powder, mustard, rock salt, turmeric, and gingelly oil, plus `"No preservatives, no artificial colours"`.
-5. **Products, Order, Payment & Delivery:** Interactive jar selector (`250 g`, `500 g`, `1 kg`), live order summary, validated delivery form, WhatsApp ordering, UPI ID copy + QR box, and delivery info.
-6. **FAQ Accordion & Footer:** Shelf life, storage, spice level, delivery time, bulk orders, WhatsApp link, and FSSAI placeholder.
+- **Real 3D Scroll Storytelling (`src/components/three/`):**
+  - **Home:** Real photo layer of Sharadamma Ajji (`public/images/grandma.png`) behind the 3D `<Canvas>` while a bunch of glossy 3D hog plums floats in her hands.
+  - **The Fruit:** On scroll, the 3D bunch falls with gravity, bounces once, and splits into two hemispheres with pale flesh, seed, and instanced juice droplets as ingredient names reveal.
+  - **The Spices:** Camera slowly orbits while instanced chilli red, mustard, turmeric, rock salt particles and a glossy oil drop fall around the cut pieces.
+  - **Interactive 3D Order Stage:** Selecting `250 g`, `500 g`, or `1 kg` changes the piece count in the steel bowl, flies spices in, and smoothly lerps piece colours from green-yellow to deep red. Clicking **Place order** pours the pieces into the glass jar, fills it from the bottom, drops the red lid with a bounce, and reveals WhatsApp checkout actions.
+- **Persistent Cart Drawer & Validated Checkout (`localStorage`):** Live cart count badge in the sticky header, add/update/remove controls, subtotal & delivery calculation, validated 10-digit phone & 6-digit pincode checkout form, pre-filled `wa.me` WhatsApp ordering, UPI ID copy + QR box, and 4-step ordering guide.
+- **Accessibility & Graceful Fallbacks:** Automatically falls back to static 2D illustrations if WebGL is unsupported or `prefers-reduced-motion: reduce` is active.
 
-## How Ordering Works
+## How to Add GLB Models (Optional)
 
-1. **Choose Jar Sizes:** Customers pick quantities (`+` / `-`) for `250 g`, `500 g`, or `1 kg` jars and see a live itemized summary and total.
-2. **Fill Delivery Details:** The form validates **Full Name**, **10-digit Phone Number**, **Full Address**, and **Pincode** (with optional City and Note).
-3. **Order on WhatsApp:** Clicking **Order on WhatsApp** formats a pre-filled order message (items, quantities, total, customer details, and note), encodes it with `encodeURIComponent`, and opens `https://wa.me/<whatsappNumber>?text=...` in a new tab.
-4. **Confirm & Pay:** You confirm availability, price, and shipping on WhatsApp; the customer then pays via the UPI ID / QR code (`public/images/upi-qr.png`) or cash on delivery, and you pack and ship fresh. *(No backend, database, or payment gateway is required.)*
+By default, every 3D object (hog plums, halves with flesh & seed, lathe steel bowl, transmission glass jar & red lid) is built procedurally in `src/components/three/ProceduralModels.jsx`.
+
+To swap in custom 3D `.glb` assets, place them in `public/models/`:
+- `public/models/hogplum.glb`
+- `public/models/bowl.glb`
+- `public/models/jar.glb`
+
+The loader checks for each file and lazy-loads it with `useGLTF` automatically when present.
 
 ## What to Edit in `src/data/pickleData.js`
 
-All editable text, prices, and contact details live in `src/data/pickleData.js`:
+- `whatsappNumber` and `fssaiNumber`
+- `products` (`price` values for `250 g`, `500 g`, `1 kg`)
+- `delivery` (`region`, `time`, `charge`, `freeAbove`, `shippingText`)
+- `payment.upiId`
+- `story.paragraphs`, `spicesSection`, `fruitSection`, and `faqs`
 
-- **Brand & Hero Text:** `mainTitle`, `kannadaTitle`, `subTitle`, `englishSubtitle`, `tagline`, `heroHint`
-- **Contact & Legal:** `whatsappNumber` (12-digit number with `91` country code), `fssaiNumber`, `madeBy`
-- **Recipe Video:** `youtubeId`, `youtubeUrl`, `videoCaption`
-- **Scroll Story Steps:** `recipeSteps` (`Step 1` through `Step 5` titles and descriptions)
-- **Grandma's Story:** `story.heading` and `story.paragraphs`
-- **Ingredients:** `ingredientsNote` and `ingredients` array
-- **Product Sizes & Prices:** `products` (`250 g`, `500 g`, `1 kg` — set numeric `price` values instead of `null` to compute rupee totals automatically)
-- **Payment & Delivery:** `payment.upiId`, `payment.note`, `delivery.region`, `delivery.time`, `delivery.shippingCharges`
-- **FAQ Items:** `faqs` array (`question` and `answer`)
-
-## Images (`public/images/`)
-
-SVG placeholders render automatically whenever an image file is missing. Add or replace any of these PNG files in `public/images/`:
-
-- `grandma.png`
-- `hogplum.png`
-- `plate.png`
-- `hogplum-pieces.png`
-- `masala.png`
-- `pickle-mix.png`
-- `jar.png`
-- `jar-full.png`
-- `upi-qr.png`
-
-## Screenshots
-
-> Add screenshots of your live site here after deployment:
->
-> - Hero & Scroll Story (`docs/screenshot-hero.png`)
-> - Product Cards & WhatsApp Order (`docs/screenshot-order.png`)
-> - Mobile View (`docs/screenshot-mobile.png`)
-
-## Run Locally
+## Run Locally & Test on Phone
 
 ```bash
 npm install
-npm run dev
+npm.cmd run dev -- --host
 ```
 
-To build and preview the production bundle:
+Build production bundle:
 
 ```bash
-npm run build
-npm run preview
+npm.cmd run build
 ```
 
 ## Deploy to GitHub Pages
 
-1. Keep `base: '/A-pickle/'` in `vite.config.js` (or update it to match your GitHub repository name).
-2. In your GitHub repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Push to `main` — `.github/workflows/deploy.yml` builds `dist/` and deploys automatically.
+1. Keep `base: '/A-pickle/'` in `vite.config.js`.
+2. Enable **GitHub Actions** under **Settings → Pages → Build and deployment → Source**.
+3. Push to `main` to trigger `.github/workflows/deploy.yml`.

@@ -5,6 +5,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #0d0907;
+    color: #f8f1e5;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -14,20 +16,12 @@
   }
 }
 
-/* Subtle traditional kolam-inspired dot pattern */
-.kolam-bg {
-  background-color: #fff8ec;
-  background-image: radial-gradient(rgba(212, 136, 6, 0.14) 1.25px, transparent 1.25px);
-  background-size: 26px 26px;
+/* Subtle cinematic film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Banana-leaf diagonal texture accent */
-.leaf-stripe {
-  background-image: repeating-linear-gradient(
-    -35deg,
-    rgba(45, 106, 62, 0.06),
-    rgba(45, 106, 62, 0.06) 10px,
-    transparent 10px,
-    transparent 24px
-  );
+/* Soft edge vignette for dark scenes */
+.vignette {
+  background: radial-gradient(circle at center, transparent 48%, rgba(13, 9, 7, 0.78) 100%);
 }

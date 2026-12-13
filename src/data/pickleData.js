@@ -1,147 +1,167 @@
 export const PICKLE_DATA = {
-  // Brand & Hero copy
+  // Brand & Header
   mainTitle: 'Ambate Uppinakayi',
   kannadaTitle: 'ಅಂಬಟೆ ಉಪ್ಪಿನಕಾಯಿ',
   subTitle: 'Sharadamma Special',
   englishSubtitle: 'Hog Plum Pickle · Traditional Mangalore Style',
   tagline: 'Authentic traditional taste, made with love',
-  heroHint: "Scroll to see how it's made",
+
+  navLinks: [
+    { label: 'Home', href: '#home' },
+    { label: 'Ingredients', href: '#fruit' },
+    { label: 'Spices', href: '#spices' },
+    { label: 'Order', href: '#order' },
+    { label: 'Our Story', href: '#story' },
+    { label: 'Video', href: '#video' },
+    { label: 'FAQ', href: '#faq' },
+  ],
 
   // Contact, WhatsApp & Legal
   madeBy: 'Varshitha',
-  whatsappNumber: '91XXXXXXXXXX', // Replace with 12-digit WhatsApp number (e.g. '919876543210')
+  whatsappNumber: '91XXXXXXXXXX', // Replace with 12-digit number e.g. '919876543210'
   fssaiNumber: '__________', // Replace with your 14-digit FSSAI License No.
 
-  // Recipe Video
-  youtubeId: 'PjXRgHipIYs',
-  youtubeUrl: 'https://youtu.be/PjXRgHipIYs?si=iY0oZzTj4A9iHqU_',
-  videoCaption: 'Watch Ajji make it',
+  // Media assets (videos used if present in public/videos/; otherwise image layers run)
+  media: {
+    heroVideo: 'videos/hero.mp4',
+    heroPoster: 'images/hero.jpg',
+    fruitVideo: 'videos/fruit.mp4',
+    mixVideo: 'videos/mix.mp4',
+    jarVideo: 'videos/jar.mp4',
+    storyPhoto: 'images/story.jpg',
+    storyFallbackPhoto: 'images/reference-thumbnail.jpg.png',
+    layers: {
+      grandmaHands: 'images/grandma-hands.png',
+      hogplumBunch: 'images/hogplum-bunch.png',
+      hogplumWhole: 'images/hogplum-whole.png',
+      hogplumHalfA: 'images/hogplum-half-a.png',
+      hogplumHalfB: 'images/hogplum-half-b.png',
+      juiceDrop: 'images/juice-drop.png',
+      spiceChilli: 'images/spice-chilli.png',
+      spiceMustard: 'images/spice-mustard.png',
+      spiceTurmeric: 'images/spice-turmeric.png',
+      spiceSalt: 'images/spice-salt.png',
+      spiceOil: 'images/spice-oil.png',
+      bowlCut: 'images/bowl-cut.png',
+      bowlRed: 'images/bowl-red.png',
+      jarEmpty: 'images/jar-empty.png',
+      jarFull: 'images/jar-full.png',
+    },
+  },
 
-  // Scroll Storytelling (5 steps mapped beside stages a–g)
-  recipeSteps: [
-    {
-      step: 'Step 1',
-      title: 'Pick Fresh Green Hog Plums',
-      description:
-        '[Step 1: Sharadamma Ajji hand-picks firm green hog plums (ambate), washes them well, and dries every fruit completely before dropping them onto the plate.]',
-      accent: 'bg-bananaleaf/15 text-bananaleaf border-bananaleaf/30',
-    },
-    {
-      step: 'Step 2',
-      title: 'Slice on the Plate',
-      description:
-        '[Step 2: A sharp kitchen knife glides across, cutting each tangy hog plum into crisp bite-sized pieces around the inner seed.]',
-      accent: 'bg-turmeric/20 text-tamarind border-turmeric/40',
-    },
-    {
-      step: 'Step 3',
-      title: 'Shower with Traditional Masala',
-      description:
-        '[Step 3: Sun-dried Byadagi chilli powder, roasted mustard, turmeric, and toasted rock salt drop over the fresh hog plum pieces.]',
-      accent: 'bg-chilli/15 text-chilli-deep border-chilli/30',
-    },
-    {
-      step: 'Step 4',
-      title: 'Stir into a Fragrant Pickle Mix',
-      description:
-        '[Step 4: Cold-pressed gingelly oil and hing bind the spices and fruit together with a gentle stir until every piece is richly coated.]',
-      accent: 'bg-turmeric/25 text-tamarind border-turmeric/45',
-    },
-    {
-      step: 'Step 5',
-      title: 'Pack in Glass & Seal Tight',
-      description:
-        '[Step 5: The fresh Ambate Uppinakayi is packed into a spotless glass jar, sealed with a tight lid, and cured until glowing with flavour.]',
-      accent: 'bg-brass/20 text-tamarind border-brass/40',
-    },
-  ],
+  // Speech-bubble microcopy per scene
+  bubbles: {
+    hero: 'ರುಚಿ! Fresh!',
+    fruit: 'Tangy!',
+    spices: 'Spicy & Aromatic!',
+    orderMix: 'Pure Masala!',
+    orderJar: 'Sealed Fresh!',
+  },
 
-  // Grandma's Story (2–3 warm lines)
-  story: {
-    heading: "Grandma's Story",
-    paragraphs: [
-      'For over four decades in Mangalore, Sharadamma Ajji has welcomed every hog plum season by sun-drying crisp green ambate and grinding roasted spices on her kitchen counter.',
-      'Made in small batches with zero shortcuts, her Ambate Uppinakayi carries the unmistakable warmth of family gatherings and home-cooked meals.',
+  // Scene 2: The Fruit (ingredient names appear one by one while fruit.mp4 plays)
+  fruitSection: {
+    eyebrow: 'Scene 01 · The Harvest',
+    heading: 'The Fruit',
+    subtitle:
+      'Sun-picked green hog plums (ambate), firm, tart, and full of crisp coastal orchard aroma.',
+    ingredients: [
+      'Hog Plum (Ambate)',
+      'Red Chilli',
+      'Mustard',
+      'Rock Salt',
+      'Turmeric',
+      'Gingelly Oil',
     ],
   },
 
-  // Ingredients section
-  ingredientsNote: 'No preservatives, no artificial colours',
-  ingredients: [
-    {
-      id: 'hogplum',
-      name: 'Hog Plum',
-      note: 'Fresh, crisp green ambate fruits',
-      bg: 'bg-bananaleaf/15 text-bananaleaf',
-    },
-    {
-      id: 'chilli',
-      name: 'Chilli Powder',
-      note: 'Roasted Byadagi & Guntur chillies',
-      bg: 'bg-chilli/15 text-chilli-deep',
-    },
-    {
-      id: 'mustard',
-      name: 'Mustard',
-      note: 'Cracked & dry-roasted seeds',
-      bg: 'bg-turmeric/25 text-tamarind',
-    },
-    {
-      id: 'salt',
-      name: 'Rock Salt',
-      note: 'Toasted crystal kallu uppu',
-      bg: 'bg-amber-100 text-tamarind',
-    },
-    {
-      id: 'turmeric',
-      name: 'Turmeric',
-      note: 'Pure golden arishina',
-      bg: 'bg-turmeric/30 text-tamarind',
-    },
-    {
-      id: 'oil',
-      name: 'Gingelly Oil',
-      note: 'Cold-pressed sesame oil tempering',
-      bg: 'bg-brass/25 text-tamarind',
-    },
-  ],
+  // Scene 3: The Spices (realistic photo + name + one-line description)
+  spicesSection: {
+    eyebrow: 'Scene 02 · The Pantry',
+    heading: 'The Spices',
+    subtitle: 'Hand-roasted and cold-tempered in small Mangalore batches. No preservatives.',
+    items: [
+      {
+        id: 'chilli',
+        name: 'Byadagi & Guntur Chilli',
+        description: 'Sun-dried crimson chillies stone-ground for deep colour and gentle coastal warmth.',
+        image: 'images/spice-chilli.png',
+        fallbackType: 'spice-chilli',
+        accent: 'border-chilli/50',
+      },
+      {
+        id: 'mustard',
+        name: 'Roasted Mustard Seeds',
+        description: 'Cracked and dry-roasted until nutty, bringing sharp traditional depth.',
+        image: 'images/spice-mustard.png',
+        fallbackType: 'spice-mustard',
+        accent: 'border-turmeric/50',
+      },
+      {
+        id: 'turmeric',
+        name: 'Pure Turmeric',
+        description: 'Golden arishina for earthy aroma, richness, and natural preservation.',
+        image: 'images/spice-turmeric.png',
+        fallbackType: 'spice-turmeric',
+        accent: 'border-turmeric/60',
+      },
+      {
+        id: 'salt',
+        name: 'Crystal Rock Salt',
+        description: 'Unrefined kallu uppu lightly toasted so every hog plum piece stays crisp.',
+        image: 'images/spice-salt.png',
+        fallbackType: 'spice-salt',
+        accent: 'border-cream/30',
+      },
+      {
+        id: 'oil',
+        name: 'Cold-Pressed Gingelly Oil',
+        description: 'Aromatic sesame oil tempered with hing to seal in months of flavour.',
+        image: 'images/spice-oil.png',
+        fallbackType: 'spice-oil',
+        accent: 'border-turmeric/40',
+      },
+    ],
+  },
 
-  // Products & Order configuration
-  // Set `price` to a number (e.g. 180) to enable automatic rupee calculations.
-  // While `price` is `null`, cards and summaries display the `₹__` placeholder cleanly.
+  // Scene 4 & 5: Products, Cart & Checkout
+  // Replace `price: null` with numbers (e.g. 180, 340, 640) for live numeric totals.
   products: [
     {
       id: '250g',
       size: '250 g',
-      label: 'Taster Glass Jar',
-      servings: 'Great for 1–2 weeks of meals',
+      name: 'Glass Jar · 250 g',
+      description: 'Ideal taster jar for 1–2 weeks of meals.',
       price: null,
       pricePlaceholder: '__',
+      scaleFactor: 0.94,
     },
     {
       id: '500g',
       size: '500 g',
-      label: 'Family Glass Jar',
-      servings: 'Our most popular home pack',
+      name: 'Glass Jar · 500 g',
+      description: 'Our classic family-size Mangalore pickle batch.',
       price: null,
       pricePlaceholder: '__',
+      scaleFactor: 1.0,
     },
     {
       id: '1kg',
       size: '1 kg',
-      label: 'Value Batch Jar',
-      servings: 'Ideal for pickle lovers & gifting',
+      name: 'Glass Jar · 1 kg',
+      description: 'Generous heirloom batch for sharing and gifting.',
       price: null,
       pricePlaceholder: '__',
+      scaleFactor: 1.08,
     },
   ],
 
-  howToOrder: [
-    'Choose your jar size',
-    'Send the order on WhatsApp',
-    'We confirm price and delivery',
-    'Pay by UPI or cash on delivery, and we pack and ship fresh',
-  ],
+  delivery: {
+    region: 'Delivering across India / only within Karnataka',
+    time: '3–5 days',
+    charge: null, // Set numeric charge e.g. 60, or leave null to display placeholder
+    freeAbove: null, // Set numeric threshold e.g. 799, or leave null
+    shippingText: '₹__ / free above ₹__',
+  },
 
   payment: {
     upiId: 'yourname@upi',
@@ -149,38 +169,54 @@ export const PICKLE_DATA = {
     note: 'Pay after we confirm your order on WhatsApp.',
   },
 
-  delivery: {
-    region: 'Delivering across India / only within Karnataka',
-    time: '3–5 days',
-    shippingCharges: '₹__ / free above ₹__',
+  howOrderingWorks: [
+    'Choose your jar size',
+    'Send the order on WhatsApp',
+    'We confirm price and delivery',
+    'Pay by UPI or cash on delivery, and we pack and ship fresh',
+  ],
+
+  // Scene 6: Our Story
+  story: {
+    eyebrow: 'Scene 04 · Heritage',
+    heading: "Grandma's Story",
+    paragraphs: [
+      'For over four decades in Mangalore, Sharadamma Ajji has welcomed each hog plum harvest by sun-drying crisp green ambate and roasting whole spices in her kitchen.',
+      'Prepared in small seasonal batches with zero artificial preservatives or colours, every glass jar preserves the authentic coastal taste of home.',
+    ],
   },
 
-  // FAQ Accordion
+  // Scene 7: YouTube Video
+  youtubeId: 'PjXRgHipIYs',
+  youtubeUrl: 'https://youtu.be/PjXRgHipIYs?si=iY0oZzTj4A9iHqU_',
+  videoCaption: 'Watch Ajji make it',
+
+  // Scene 8: FAQ
   faqs: [
     {
       question: 'What is the shelf life of Ambate Uppinakayi?',
       answer:
-        'When handled with a clean, dry spoon, the pickle stays fresh for 6 to 9 months at room temperature and even longer when refrigerated.',
+        'When served with a clean, dry spoon, the pickle stays fresh for 6 to 9 months at room temperature and even longer when refrigerated.',
     },
     {
-      question: 'How should I store the pickle jar?',
+      question: 'How should I store the jar?',
       answer:
-        'Keep it in a cool, dry place away from moisture and direct sunlight. Always use a dry spoon and close the lid tightly after every serving.',
+        'Store in a cool, dry place away from direct sunlight and moisture. Keep the lid tightly closed after each use.',
     },
     {
-      question: 'Is it very spicy?',
+      question: 'How spicy is the Mangalore-style recipe?',
       answer:
-        'It has a balanced, homestyle Mangalore spice level — rich Byadagi chilli warmth paired with tangy hog plum and cooling gingelly oil.',
+        'It offers balanced homestyle heat—rich Byadagi chilli colour and aroma paired with tangy hog plum and soothing gingelly oil.',
     },
     {
       question: 'How long does delivery take?',
       answer:
-        'Orders are freshly packed after WhatsApp confirmation and typically arrive within 3–5 days depending on your location.',
+        'Every batch is packed fresh after WhatsApp confirmation and typically arrives within 3–5 days.',
     },
     {
-      question: 'Can I order in bulk for events or gifting?',
+      question: 'Can I place bulk or festive gift orders?',
       answer:
-        'Yes! Mention your required quantity in the order note or message us directly on WhatsApp for custom batch sizes and family packs.',
+        'Yes. Mention your required jar count in the checkout note or message us directly on WhatsApp for custom batch pricing.',
     },
   ],
 };

@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 import { PICKLE_DATA } from '../data/pickleData';
 
-export default function FAQ() {
+export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="bg-cream py-16 sm:py-20">
+    <section
+      id="faq"
+      className="scene-snap relative bg-obsidian border-t border-cream/10 py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <span className="inline-block rounded-full bg-turmeric/20 px-4 py-1 text-xs font-bold uppercase tracking-wider text-tamarind">
-            Common Questions
-          </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-chilli-deep">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-turmeric">
+            Details & Care
+          </p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-cream">
             Frequently Asked Questions
           </h2>
         </div>
@@ -22,7 +25,7 @@ export default function FAQ() {
             return (
               <div
                 key={item.question}
-                className="rounded-2xl border-2 border-turmeric/30 bg-cream-warm/50 overflow-hidden transition"
+                className="rounded-2xl border border-cream/15 bg-espresso overflow-hidden"
               >
                 <button
                   type="button"
@@ -30,12 +33,12 @@ export default function FAQ() {
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                  <span className="font-display text-lg font-bold text-tamarind">
+                  <span className="font-serif text-lg font-semibold text-cream">
                     {item.question}
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-turmeric/25 text-lg font-bold text-tamarind transition-transform ${
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-turmeric/40 text-base text-turmeric transition-transform ${
                       isOpen ? 'rotate-45' : ''
                     }`}
                   >
@@ -43,7 +46,7 @@ export default function FAQ() {
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-sm leading-relaxed text-tamarind/80">
+                  <div className="px-5 pb-4 text-sm leading-relaxed text-cream-muted">
                     {item.answer}
                   </div>
                 )}

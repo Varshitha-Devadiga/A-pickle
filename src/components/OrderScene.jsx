@@ -30,11 +30,12 @@ export default function OrderScene({ cart, onAddToCart, onOpenCart }) {
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: sectionRef.current,
-        start: 'top 60%',
-        end: 'bottom 45%',
+        start: 'top 75%',
+        end: 'bottom 35%',
         onEnter: () => setActiveScene('order'),
         onEnterBack: () => setActiveScene('order'),
         onLeave: () => setActiveScene('story'),
+        onLeaveBack: () => setActiveScene('spices'),
       });
     }, sectionRef);
 

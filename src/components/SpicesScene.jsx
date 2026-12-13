@@ -41,6 +41,7 @@ export default function SpicesScene() {
             },
             onEnter: () => setActiveScene('spices'),
             onEnterBack: () => setActiveScene('spices'),
+            onLeaveBack: () => setActiveScene('fruit'),
             onUpdate: (self) => {
               scrollStore.spices = self.progress;
               if (self.isActive) setActiveScene('spices');

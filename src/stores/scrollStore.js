@@ -6,6 +6,7 @@ export const scrollStore = {
   spices: 0,
   order: 0,
   overall: 0,
+  fruitStageEl: null,
   spiceSlotEls: [],
   orderStageEl: null,
 };

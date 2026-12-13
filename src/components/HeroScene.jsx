@@ -59,7 +59,7 @@ export default function HeroScene() {
     <section
       ref={heroRef}
       id="home"
-      className="relative min-h-screen w-full overflow-hidden text-obsidian flex flex-col justify-between pt-8 sm:pt-12"
+      className="relative min-h-[calc(100vh-60px)] w-full overflow-hidden text-obsidian flex flex-col justify-between pt-8 sm:pt-12"
     >
       {/* Layer behind the 3D Canvas (z-0): Grandma cutout centered at bottom, ~60% screen height (shows nothing if missing) */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center">

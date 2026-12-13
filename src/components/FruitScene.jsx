@@ -11,11 +11,14 @@ gsap.registerPlugin(ScrollTrigger);
 export default function FruitScene() {
   const sectionRef = useRef(null);
   const pinRef = useRef(null);
+  const stageRef = useRef(null);
   const [staticFallback, setStaticFallback] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setStaticFallback(mq.matches || !detectWebGL());
+
+    scrollStore.fruitStageEl = stageRef.current;
 
     const mm = gsap.matchMedia();
 
@@ -28,7 +31,7 @@ export default function FruitScene() {
           scrollTrigger: {
             trigger: pinRef.current,
             start: 'top top',
-            end: '+=180%',
+            end: '+=160%',
             pin: true,
             scrub: 1,
             anticipatePin: 1,
@@ -40,6 +43,7 @@ export default function FruitScene() {
             },
             onEnter: () => setActiveScene('fruit'),
             onEnterBack: () => setActiveScene('fruit'),
+            onLeaveBack: () => setActiveScene('home'),
             onUpdate: (self) => {
               scrollStore.fruit = self.progress;
               if (self.isActive) setActiveScene('fruit');
@@ -62,7 +66,10 @@ export default function FruitScene() {
       return () => ctx.revert();
     });
 
-    return () => mm.revert();
+    return () => {
+      scrollStore.fruitStageEl = null;
+      mm.revert();
+    };
   }, []);
 
   return (
@@ -73,26 +80,29 @@ export default function FruitScene() {
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left / Top spacer for 3D splitting hog plums (or static still if no WebGL) */}
+            {/* Left / Top reserved stage for 3D splitting hog plums */}
             <div className="lg:col-span-6 flex justify-center">
-              {staticFallback ? (
-                <div className="flex items-center justify-center gap-3 w-[75%] max-w-[300px] h-56">
-                  <LayeredImage
-                    src={PICKLE_DATA.media.layers.hogplumHalfA}
-                    fallbackType="hogplum-half-a"
-                    alt="Split hog plum half"
-                    className="h-36 w-28 object-contain -rotate-12"
-                  />
-                  <LayeredImage
-                    src={PICKLE_DATA.media.layers.hogplumHalfB}
-                    fallbackType="hogplum-half-b"
-                    alt="Split hog plum half"
-                    className="h-36 w-28 object-contain rotate-12"
-                  />
-                </div>
-              ) : (
-                <div className="h-56 sm:h-72 w-full" aria-hidden="true" />
-              )}
+              <div
+                ref={stageRef}
+                className="w-full h-[38vh] min-h-[220px] lg:h-[58vh] flex items-center justify-center"
+              >
+                {staticFallback && (
+                  <div className="flex items-center justify-center gap-3 w-[75%] max-w-[300px] h-56">
+                    <LayeredImage
+                      src={PICKLE_DATA.media.layers.hogplumHalfA}
+                      fallbackType="hogplum-half-a"
+                      alt="Split hog plum half"
+                      className="h-36 w-28 object-contain -rotate-12"
+                    />
+                    <LayeredImage
+                      src={PICKLE_DATA.media.layers.hogplumHalfB}
+                      fallbackType="hogplum-half-b"
+                      alt="Split hog plum half"
+                      className="h-36 w-28 object-contain rotate-12"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Right / Bottom: Ingredient Names */}

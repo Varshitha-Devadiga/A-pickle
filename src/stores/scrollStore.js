@@ -1,4 +1,4 @@
-// Mutable high-frequency scroll store written by GSAP ScrollTrigger and read in R3F useFrame.
+// Mutable high-frequency scroll & layout store written by GSAP ScrollTrigger / DOM refs and read in R3F useFrame.
 export const scrollStore = {
   activeScene: 'home', // 'home' | 'fruit' | 'spices' | 'order' | 'story'
   home: 0,
@@ -6,6 +6,8 @@ export const scrollStore = {
   spices: 0,
   order: 0,
   overall: 0,
+  spiceSlotEls: [],
+  orderStageEl: null,
 };
 
 const listeners = new Set();

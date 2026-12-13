@@ -14,5 +14,5 @@
 # - bowl-red.png
 # - jar-empty.png
 # - jar-full.png
-# - story.jpg
+# - grandma-story.jpg
 # - upi-qr.png

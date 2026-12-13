@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LayeredImage } from './MediaBox';
+import { LayeredImage, OptionalImage } from './MediaBox';
 import { detectWebGL } from './three/SceneCanvas';
 import { scrollStore, setActiveScene } from '../stores/scrollStore';
 import { PICKLE_DATA } from '../data/pickleData';
@@ -26,6 +26,14 @@ export default function HeroScene() {
           duration: 0.85,
           stagger: 0.1,
           ease: 'power3.out',
+        });
+
+        gsap.to('.hero-scroll-arrow', {
+          y: 5,
+          duration: 0.9,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
         });
 
         ScrollTrigger.create({
@@ -53,7 +61,17 @@ export default function HeroScene() {
       id="home"
       className="relative min-h-screen w-full overflow-hidden text-obsidian flex flex-col justify-between pt-8 sm:pt-12"
     >
-      {/* Foreground HTML Content (z-20 above Canvas, cleanly in upper half) */}
+      {/* Layer behind the 3D Canvas (z-0): Grandma cutout centered at bottom, ~60% screen height (shows nothing if missing) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center">
+        <OptionalImage
+          src={PICKLE_DATA.media.grandmaCutout}
+          alt="Sharadamma Ajji holding fresh green hog plums"
+          loading="eager"
+          className="h-[60vh] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-2xl"
+        />
+      </div>
+
+      {/* Foreground HTML Content (z-20 above Canvas) */}
       <div className="relative z-20 mx-auto w-full max-w-5xl px-4 sm:px-6 text-center space-y-2.5 sm:space-y-3.5">
         <div className="hero-reveal inline-flex items-center gap-2 rounded-full border border-turmeric-deep/35 bg-white/85 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-chilli-deep shadow-sm backdrop-blur-sm">
           <span>{PICKLE_DATA.subTitle}</span>
@@ -87,30 +105,27 @@ export default function HeroScene() {
         </div>
       </div>
 
-      {/* Bottom Stage Spacer + Layer behind the 3D Canvas (z-0): Grandma's photo/hands cutout */}
-      <div className="relative z-0 mx-auto w-full flex justify-center items-end h-[44vh] min-h-[250px] max-h-[380px]">
-        <div className="w-[78%] max-w-[330px] sm:max-w-[390px] h-48 sm:h-56">
+      {/* Static hog plum fallback when WebGL is disabled or reduced-motion is on */}
+      {staticFallback && (
+        <div className="pointer-events-none mx-auto z-10 w-36 h-32">
           <LayeredImage
-            src={PICKLE_DATA.media.layers.grandmaHands}
-            fallbackType="grandma-hands"
-            alt="Sharadamma Ajji holding fresh green hog plums"
+            src={PICKLE_DATA.media.layers.hogplumBunch}
+            fallbackType="hogplum-bunch"
+            alt="Fresh green hog plums"
             loading="eager"
-            className="h-full w-full object-contain object-bottom drop-shadow-xl"
+            className="h-full w-full object-contain"
           />
         </div>
+      )}
 
-        {/* Static fruit fallback when WebGL is disabled or reduced-motion is on */}
-        {staticFallback && (
-          <div className="pointer-events-none absolute bottom-20 left-1/2 -translate-x-1/2 z-10 w-36 h-32">
-            <LayeredImage
-              src={PICKLE_DATA.media.layers.hogplumBunch}
-              fallbackType="hogplum-bunch"
-              alt="Fresh green hog plums"
-              loading="eager"
-              className="h-full w-full object-contain"
-            />
-          </div>
-        )}
+      {/* Subtle Scroll Hint at bottom of first screen */}
+      <div className="relative z-20 pb-5 flex justify-center pointer-events-none">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-espresso/15 bg-white/75 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-espresso/75 shadow-sm backdrop-blur-sm">
+          <span>{PICKLE_DATA.scrollHint}</span>
+          <span aria-hidden="true" className="hero-scroll-arrow inline-block text-chilli">
+            ↓
+          </span>
+        </div>
       </div>
     </section>
   );

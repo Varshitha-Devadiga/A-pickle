@@ -17,9 +17,8 @@ export default function StorySection() {
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-turmeric/25 bg-cocoa shadow-cinematic">
               <MediaImage
                 src={PICKLE_DATA.media.storyPhoto}
-                fallbackSrc={PICKLE_DATA.media.storyFallbackPhoto}
-                alt="Sharadamma Ajji preparing traditional hog plum pickle"
-                label="Sharadamma Ajji · Place story.jpg in public/images/"
+                alt="Grandmother Sharadamma"
+                label={PICKLE_DATA.media.storyPlaceholderLabel}
                 className="h-full w-full object-cover"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/75 via-transparent to-transparent" />

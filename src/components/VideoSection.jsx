@@ -15,7 +15,7 @@ export default function VideoSection() {
       <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-turmeric">
-            Scene 05 · In the Kitchen
+            {PICKLE_DATA.videoEyebrow}
           </p>
           <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-bold text-cream">
             {PICKLE_DATA.videoCaption}

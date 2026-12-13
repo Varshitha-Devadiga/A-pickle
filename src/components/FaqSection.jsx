@@ -12,10 +12,10 @@ export default function FaqSection() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-turmeric">
-            Details & Care
+            {PICKLE_DATA.faqEyebrow}
           </p>
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-cream">
-            Frequently Asked Questions
+            {PICKLE_DATA.faqHeading}
           </h2>
         </div>
 

@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LayeredImage } from './MediaBox';
 import { detectWebGL } from './three/SceneCanvas';
-import { setActiveScene } from '../stores/scrollStore';
+import { scrollStore, setActiveScene } from '../stores/scrollStore';
 import { orderActions, useOrderStore } from '../stores/orderStore';
 import { PICKLE_DATA } from '../data/pickleData';
 
@@ -15,6 +15,7 @@ function formatPrice(price, placeholder = '__') {
 
 export default function OrderScene({ cart, onAddToCart, onOpenCart }) {
   const sectionRef = useRef(null);
+  const stageSlotRef = useRef(null);
   const orderState = useOrderStore();
   const [cardQtys, setCardQtys] = useState({ '250g': 1, '500g': 1, '1kg': 1 });
   const [staticFallback, setStaticFallback] = useState(false);
@@ -23,6 +24,8 @@ export default function OrderScene({ cart, onAddToCart, onOpenCart }) {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setStaticFallback(mq.matches || !detectWebGL());
+
+    scrollStore.orderStageEl = stageSlotRef.current;
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
@@ -35,7 +38,10 @@ export default function OrderScene({ cart, onAddToCart, onOpenCart }) {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      scrollStore.orderStageEl = null;
+      ctx.revert();
+    };
   }, []);
 
   const activeProduct = useMemo(
@@ -99,43 +105,48 @@ export default function OrderScene({ cart, onAddToCart, onOpenCart }) {
     <section
       ref={sectionRef}
       id="order"
-      className="relative z-20 min-h-screen text-cream py-16 sm:py-20 flex items-center pointer-events-none"
+      className="relative z-20 min-h-screen text-cream py-16 sm:py-20 pointer-events-none"
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 sm:mb-8 text-center lg:text-left max-w-2xl mx-auto lg:mx-0">
+        <div className="mb-8 text-center lg:text-left max-w-2xl mx-auto lg:mx-0">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">
-            Scene 04 · Interactive 3D Batch
+            {PICKLE_DATA.orderSection.eyebrow}
           </p>
           <h2 className="mt-1.5 font-serif text-4xl sm:text-5xl font-bold text-cream">
-            Mix &amp; Jar Your Batch
+            {PICKLE_DATA.orderSection.heading}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-cream-muted">
-            Select a jar size to mix the spices in the steel bowl, then click{' '}
-            <strong className="text-cream">Place order</strong> to fill and seal the glass jar.
+            {PICKLE_DATA.orderSection.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left / Top: 3D Stage Viewport (transparent so fixed <Canvas> shines through!) */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-end min-h-[260px] sm:min-h-[340px]">
-            {staticFallback && (
-              <div className="w-[75%] max-w-[280px] h-56 mb-4">
-                <LayeredImage
-                  src={
-                    orderState.placed
-                      ? PICKLE_DATA.media.layers.jarFull
-                      : PICKLE_DATA.media.layers.bowlRed
-                  }
-                  fallbackType={orderState.placed ? 'jar-full' : 'bowl-red'}
-                  alt="Ambate Uppinakayi batch preview"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-            )}
+        {/* 2-Column Layout on Desktop (50% sticky left 3D stage, 50% right cards) / Stacked on Mobile */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column (Desktop sticky 50%) / Top Area (Mobile 45vh) */}
+          <div className="lg:col-span-6 lg:sticky lg:top-20 flex flex-col items-center">
+            <div
+              ref={stageSlotRef}
+              className="w-full h-[45vh] min-h-[260px] lg:h-[62vh] flex items-center justify-center rounded-3xl border border-cream/10 bg-obsidian/20"
+            >
+              {staticFallback && (
+                <div className="w-[70%] max-w-[260px] h-52">
+                  <LayeredImage
+                    src={
+                      orderState.placed
+                        ? PICKLE_DATA.media.layers.jarFull
+                        : PICKLE_DATA.media.layers.bowlRed
+                    }
+                    fallbackType={orderState.placed ? 'jar-full' : 'bowl-red'}
+                    alt="Ambate Uppinakayi batch preview"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              )}
+            </div>
 
             {/* Revealed Summary + WhatsApp CTA once "Place order" is clicked */}
             {orderState.placed && (
-              <div className="pointer-events-auto w-full max-w-md rounded-2xl border border-turmeric/45 bg-obsidian/85 p-5 shadow-glow space-y-3 backdrop-blur-md">
+              <div className="pointer-events-auto mt-4 w-full rounded-2xl border border-turmeric/45 bg-obsidian/90 p-5 shadow-glow space-y-3 backdrop-blur-md">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-turmeric">
@@ -171,7 +182,7 @@ export default function OrderScene({ cart, onAddToCart, onOpenCart }) {
             )}
           </div>
 
-          {/* Right / Bottom: Size Cards + Quantity +/- + Add to Cart + Place Order */}
+          {/* Right Column (Desktop 50%): Size Cards + Quantity +/- + Add to Cart + Place Order */}
           <div className="lg:col-span-6 space-y-4 pointer-events-auto">
             {PICKLE_DATA.products.map((product) => {
               const isSelected = orderState.selectedSize === product.id;

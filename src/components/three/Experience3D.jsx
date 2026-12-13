@@ -20,26 +20,15 @@ const HERO_FRUIT_OFFSET = {
   mobile: { x: 0, y: -0.9, z: 0.45, scale: 0.66 },
 };
 
-class EnvErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <Environment resolution={128}>
-          <Lightformer form="rect" intensity={2.2} position={[0, 4, 2]} scale={[8, 4, 1]} color="#FFF1D6" />
-          <Lightformer form="circle" intensity={1.4} position={[-4, 2, -2]} scale={3} color="#F59E0B" />
-          <Lightformer form="ring" intensity={1.1} position={[4, 1, 3]} scale={3} color="#FFE4B5" />
-        </Environment>
-      );
-    }
-    return this.props.children;
-  }
+function StudioEnvironment() {
+  return (
+    <Environment resolution={128}>
+      <Lightformer form="rect" intensity={2.6} position={[0, 5, 3]} scale={[10, 4, 1]} color="#FFF5E0" />
+      <Lightformer form="circle" intensity={2.0} position={[-4, 3, 2]} scale={3.5} color="#F59E0B" />
+      <Lightformer form="rect" intensity={1.8} position={[5, 2, 2]} scale={[5, 4, 1]} color="#FFE4B5" />
+      <Lightformer form="ring" intensity={1.2} position={[0, -3, 4]} scale={4} color="#FDBA74" />
+    </Environment>
+  );
 }
 
 const BUNCH_OFFSETS = [
@@ -329,11 +318,16 @@ export default function Experience3D() {
     // ---------------- SCENE 1: FRUIT ----------------
     if (active === 'fruit') {
       const p = clamp01(scrollStore.fruit);
-      camera.position.lerp(new THREE.Vector3(isMobile ? 0 : -0.95, 0.05, baseZ - 0.35), 0.14);
-      camera.lookAt(isMobile ? 0 : -0.95, -0.15, 0);
+      camera.position.set(0, 0.1, baseZ - 0.25);
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
 
-      const centerX = isMobile ? 0 : -1.15;
-      const stageY = isMobile ? 0.55 : -0.05;
+      let centerX = isMobile ? 0 : -1.15;
+      let stageY = isMobile ? 0.55 : -0.05;
+      if (projectDomToWorld(scrollStore.fruitStageEl, size, camera, projVec)) {
+        centerX = projVec.x;
+        stageY = projVec.y;
+      }
 
       if (p < 0.45 && bunchGroupRef.current) {
         bunchGroupRef.current.visible = true;
@@ -387,6 +381,7 @@ export default function Experience3D() {
       // Keep camera centered so DOM slot projection remains exact above every name chip
       camera.position.set(0, 0.15, baseZ);
       camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
 
       const slotEls = scrollStore.spiceSlotEls || [];
       spiceSlotRefs.current.forEach((group, idx) => {
@@ -410,6 +405,7 @@ export default function Experience3D() {
     if (active === 'order' && orderGroupRef.current) {
       camera.position.set(0, 0.45, baseZ + 0.3);
       camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
 
       const ok = projectDomToWorld(scrollStore.orderStageEl, size, camera, projVec);
       if (!ok) {
@@ -530,9 +526,7 @@ export default function Experience3D() {
       <directionalLight position={[4, 6, 5]} intensity={1.4} color="#FFF8EC" />
       <directionalLight position={[-4, 2, -3]} intensity={0.6} color="#F59E0B" />
 
-      <EnvErrorBoundary>
-        <Environment preset="sunset" />
-      </EnvErrorBoundary>
+      <StudioEnvironment />
 
       <ContactShadows
         frames={1}

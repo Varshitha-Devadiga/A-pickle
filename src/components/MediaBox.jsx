@@ -61,6 +61,32 @@ function Soft3DPlaceholder({ type, alt, className = '' }) {
         </svg>
       );
 
+    case 'upi-qr':
+      return (
+        <svg viewBox="0 0 120 120" className={`w-full h-full select-none ${className}`} role="img" aria-label={alt}>
+          <rect width="120" height="120" rx="10" fill="#FFFFFF" />
+          <rect x="12" y="12" width="28" height="28" rx="4" fill="none" stroke="#16100C" strokeWidth="5" />
+          <rect x="21" y="21" width="10" height="10" fill="#C23B2B" />
+          <rect x="80" y="12" width="28" height="28" rx="4" fill="none" stroke="#16100C" strokeWidth="5" />
+          <rect x="89" y="21" width="10" height="10" fill="#C23B2B" />
+          <rect x="12" y="80" width="28" height="28" rx="4" fill="none" stroke="#16100C" strokeWidth="5" />
+          <rect x="21" y="89" width="10" height="10" fill="#C23B2B" />
+          <rect x="52" y="16" width="10" height="10" fill="#16100C" />
+          <rect x="52" y="34" width="12" height="10" fill="#16100C" />
+          <rect x="16" y="52" width="12" height="10" fill="#16100C" />
+          <rect x="34" y="52" width="12" height="10" fill="#16100C" />
+          <rect x="54" y="54" width="12" height="12" fill="#4D7C52" />
+          <rect x="74" y="52" width="10" height="10" fill="#16100C" />
+          <rect x="92" y="52" width="12" height="10" fill="#16100C" />
+          <rect x="52" y="74" width="10" height="12" fill="#16100C" />
+          <rect x="74" y="76" width="12" height="10" fill="#16100C" />
+          <rect x="92" y="74" width="12" height="12" fill="#16100C" />
+          <rect x="52" y="94" width="14" height="10" fill="#16100C" />
+          <rect x="78" y="94" width="10" height="10" fill="#16100C" />
+          <rect x="94" y="94" width="10" height="10" fill="#16100C" />
+        </svg>
+      );
+
     default:
       return null;
   }

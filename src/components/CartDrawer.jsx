@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MediaImage } from './MediaBox';
+import { LayeredImage } from './MediaBox';
 import { PICKLE_DATA } from '../data/pickleData';
 
 function formatMoney(value, fallback = '₹__') {
@@ -277,11 +277,11 @@ export default function CartDrawer({ isOpen, onClose, cart }) {
         {/* UPI Payment Box */}
         <div className="rounded-2xl border border-cream/15 bg-cocoa/60 p-4 space-y-3">
           <div className="flex items-center gap-4">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-cream/15 bg-obsidian p-1">
-              <MediaImage
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-cream/15 bg-white p-1">
+              <LayeredImage
                 src={PICKLE_DATA.payment.qrImage}
+                fallbackType="upi-qr"
                 alt="UPI QR code"
-                label="UPI QR"
                 className="h-full w-full object-contain"
               />
             </div>
